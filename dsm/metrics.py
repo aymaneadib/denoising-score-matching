@@ -12,10 +12,6 @@ from .samplers import exact, run_sampler
 
 # ---- Weight of a set of samples -------------------------------------------------------------------------------------
 
-def heavy_weight(gm, X):
-    """Heavy-mode weight per batch, the mean responsibility of the heavy mode under p; X (S, n, d) -> (S,)."""
-    return gm.resp(X, 1.0, 0.0)[..., 0].mean(1)
-
 
 def weight_and_se(gm, X):
     """Heavy-mode weight over all chains of X and its standard error, as floats (mean, SE)."""

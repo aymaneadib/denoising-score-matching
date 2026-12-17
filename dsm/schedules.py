@@ -35,8 +35,7 @@ class Sched:
     """Levels 0..N as arrays of length N+1: a and c (level 0 is clean: a = 1, c = 0).
 
     VE: a = 1 and c geometric from sig_min to sig_max.
-    VP: a = sqrt(abar), c = sqrt(1 - abar) on a uniform grid of t; VP also stores t, alpha = abar_i / abar_{i-1}
-        and beta = 1 - alpha (index 0 of alpha and beta is unused).
+    VP: a = sqrt(abar), c = sqrt(1 - abar) on a uniform grid of t; VP also stores t.
     """
 
     def __init__(self, kind, N, sig_max=None, sig_min=SIG_MIN):
@@ -51,9 +50,6 @@ class Sched:
             self.t = np.concatenate([[0.0], EPS_T + np.arange(N) / (N - 1) * (1 - EPS_T)])
             abar = abar_vp(self.t)
             self.a, self.c = np.sqrt(abar), np.sqrt(1 - abar)
-            self.alpha = np.ones(N + 1)
-            self.alpha[1:] = abar[1:] / abar[:-1]
-            self.beta = 1 - self.alpha
 
         self.c[0] = 0.0
 
